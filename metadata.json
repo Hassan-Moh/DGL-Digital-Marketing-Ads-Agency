@@ -2,5 +2,5 @@
   "name": "DGL Digital Marketing & Ads Agency",
   "description": "A premium digital marketing and advertising agency based in Ghana.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

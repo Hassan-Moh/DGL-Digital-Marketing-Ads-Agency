@@ -37,63 +37,84 @@ export default function Contact() {
 
   return (
     <div className="flex flex-col w-full pb-24">
-      <section className="bg-gradient-to-b from-secondary-bg to-dark pt-32 pb-16 px-4 text-center border-b border-white/5">
-        <h1 className="text-4xl md:text-6xl font-bold font-heading mb-6">Let's Grow Your Business Together</h1>
-        <p className="text-xl text-accent font-medium max-w-2xl mx-auto">Reach out today for your FREE consultation and strategy session.</p>
+      {/* Header */}
+      <section className="bg-white border-b border-[#E2E8F0] pt-24 pb-16 px-4 text-center">
+        <div className="max-w-4xl mx-auto">
+          <div className="inline-block bg-[#006272]/10 text-[#006272] font-bold px-4 py-1.5 rounded-full text-xs uppercase tracking-wider mb-4 border border-[#006272]/20">
+            Direct Consultation
+          </div>
+          <h1 className="text-4xl md:text-6xl font-extrabold font-heading text-[#0F172A] mb-4 tracking-tight">
+            Let's Scale Your Business <span className="text-[#006272]">Together</span>
+          </h1>
+          <p className="text-lg md:text-xl text-slate-600 font-medium max-w-2xl mx-auto">
+            Connect directly with our strategy team in Tamale or Accra to design your customized digital acquisition engine.
+          </p>
+        </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 mt-16 pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+      <section className="max-w-7xl mx-auto px-4 mt-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           
-          {/* Left Column - Info */}
-          <div className="lg:col-span-5 space-y-12">
-            <div>
-              <h2 className="text-2xl font-bold font-heading mb-8 border-b border-white/10 pb-4">Contact Information</h2>
-              <ul className="space-y-8">
+          {/* Left Column - Contact Info */}
+          <div className="lg:col-span-5 space-y-8">
+            <div className="bg-white p-8 rounded-3xl border border-[#E2E8F0] shadow-sm">
+              <h2 className="text-xl font-bold font-heading text-[#0F172A] mb-6 border-b border-[#E2E8F0] pb-4">
+                Office & Direct Lines
+              </h2>
+              <ul className="space-y-6">
                 <li className="flex items-start gap-4">
-                  <div className="bg-primary/20 p-3 rounded-full text-primary shrink-0"><Phone size={24}/></div>
+                  <div className="bg-[#006272]/10 p-3 rounded-xl text-[#006272] shrink-0">
+                    <Phone size={20}/>
+                  </div>
                   <div>
-                    <h3 className="text-sm font-bold text-gray-500 uppercase tracking-widest mb-1">Phone</h3>
-                    <p className="text-xl font-medium text-white mb-1">054 185 3579</p>
-                    <p className="text-xl font-medium text-white">024 699 5737</p>
+                    <h3 className="text-xs font-bold text-[#006272] uppercase tracking-wider mb-1">Direct Phone Lines</h3>
+                    <p className="text-base font-bold text-[#0F172A]">054 185 3579</p>
+                    <p className="text-base font-bold text-[#0F172A]">024 699 5737</p>
                   </div>
                 </li>
                 
                 <li className="flex items-start gap-4">
-                  <div className="bg-green-500/20 p-3 rounded-full text-green-500 shrink-0"><MessageSquare size={24}/></div>
+                  <div className="bg-emerald-50 text-emerald-700 p-3 rounded-xl shrink-0 border border-emerald-200">
+                    <MessageSquare size={20}/>
+                  </div>
                   <div>
-                    <h3 className="text-sm font-bold text-gray-500 uppercase tracking-widest mb-1">WhatsApp</h3>
-                    <a href="https://wa.me/233541853579" className="text-lg font-bold text-green-500 hover:underline flex items-center gap-2 mt-2">
-                       Click to chat instantly <ArrowRight size={16}/>
+                    <h3 className="text-xs font-bold text-emerald-700 uppercase tracking-wider mb-1">Instant WhatsApp Support</h3>
+                    <a href="https://wa.me/233541853579" className="text-sm font-bold text-emerald-700 hover:underline flex items-center gap-1.5 mt-0.5">
+                       Click to chat with an expert <ArrowRight size={14}/>
                     </a>
                   </div>
                 </li>
 
                 <li className="flex items-start gap-4">
-                  <div className="bg-accent/20 p-3 rounded-full text-accent shrink-0"><MapPin size={24}/></div>
+                  <div className="bg-[#006272]/10 p-3 rounded-xl text-[#006272] shrink-0">
+                    <MapPin size={20}/>
+                  </div>
                   <div>
-                    <h3 className="text-sm font-bold text-gray-500 uppercase tracking-widest mb-1">Locations</h3>
-                    <p className="text-lg text-white">Tamale & Accra, Ghana</p>
+                    <h3 className="text-xs font-bold text-[#006272] uppercase tracking-wider mb-1">Operating Hubs</h3>
+                    <p className="text-base font-medium text-slate-800">Tamale & Accra, Ghana</p>
                   </div>
                 </li>
 
                 <li className="flex items-start gap-4">
-                  <div className="bg-gray-800 p-3 rounded-full text-gray-400 shrink-0"><Clock size={24}/></div>
+                  <div className="bg-[#F8FAFC] border border-[#E2E8F0] p-3 rounded-xl text-slate-600 shrink-0">
+                    <Clock size={20}/>
+                  </div>
                   <div>
-                    <h3 className="text-sm font-bold text-gray-500 uppercase tracking-widest mb-1">Business Hours</h3>
-                    <p className="text-lg text-white">Mon–Sat: 8:00 AM – 6:00 PM GMT</p>
+                    <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Business Hours</h3>
+                    <p className="text-base font-medium text-slate-800">Mon–Sat: 8:00 AM – 6:00 PM GMT</p>
                   </div>
                 </li>
               </ul>
             </div>
 
-            <div className="pt-8 border-t border-white/10">
-              <h3 className="text-sm font-bold text-gray-500 uppercase tracking-widest mb-6">Connect with us</h3>
-              <div className="flex gap-4">
+            <div className="bg-[#F8FAFC] p-8 rounded-3xl border border-[#E2E8F0]">
+              <h3 className="text-xs font-bold text-[#006272] uppercase tracking-wider mb-3">Official Channels</h3>
+              <p className="text-xs text-slate-600 mb-4">Follow DGL on social platforms for real-time campaign breakdowns and growth insights.</p>
+              <div className="flex gap-2.5">
                 {['Facebook', 'Instagram', 'LinkedIn', 'YouTube'].map(net => (
-                  <a key={net} href="#" className="w-12 h-12 bg-[#111] hover:bg-primary border border-white/5 rounded-full flex items-center justify-center transition-colors text-sm font-bold hover:text-white">
-                    {net[0]}
-                  </a>
+                  <span key={net} className="px-3.5 py-1.5 bg-white border border-[#E2E8F0] text-slate-700 rounded-xl text-xs font-bold shadow-2xs">
+                    {net}
+                  </span>
                 ))}
               </div>
             </div>
@@ -101,86 +122,86 @@ export default function Contact() {
 
           {/* Right Column - Form */}
           <div className="lg:col-span-7">
-            <div className="bg-[#111] p-8 md:p-12 rounded-3xl border border-white/10 shadow-2xl relative overflow-hidden">
-               <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl mix-blend-screen pointer-events-none"></div>
-               
-               <h2 className="text-2xl font-bold font-heading mb-8">Send a Message</h2>
+            <div className="bg-white p-8 md:p-12 rounded-3xl border border-[#E2E8F0] shadow-sm relative overflow-hidden">
+               <h2 className="text-2xl font-extrabold font-heading text-[#0F172A] mb-2">Send an Inquiry</h2>
+               <p className="text-slate-600 text-sm mb-8">Fill out the details below and an account director will contact you within 24 hours.</p>
                
                <AnimatePresence mode="wait">
                  {status === 'success' ? (
                    <motion.div 
-                     initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}
-                     className="bg-green-500/10 border border-green-500/20 rounded-2xl p-8 text-center py-20"
+                     initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
+                     className="bg-teal-50 border border-teal-200 rounded-2xl p-8 text-center py-16"
                    >
-                     <CheckCircle2 size={48} className="text-green-500 mx-auto mb-4" />
-                     <h3 className="text-2xl font-bold text-white mb-2">Message Sent!</h3>
-                     <p className="text-gray-400">Our team will get back to you within 24 hours.</p>
-                     <button onClick={() => setStatus('idle')} className="mt-8 text-sm font-bold text-accent hover:underline">Send another message</button>
+                     <CheckCircle2 size={44} className="text-[#006272] mx-auto mb-4" />
+                     <h3 className="text-2xl font-bold text-[#0F172A] mb-2">Inquiry Submitted Successfully</h3>
+                     <p className="text-slate-600 text-sm max-w-sm mx-auto">Our growth strategist is reviewing your submission and will reach out shortly via phone or WhatsApp.</p>
+                     <button onClick={() => setStatus('idle')} className="mt-6 text-xs font-bold text-[#006272] hover:underline">Submit another inquiry</button>
                    </motion.div>
                  ) : (
                    <motion.form 
                      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                     onSubmit={handleSubmit} className="space-y-6"
+                     onSubmit={handleSubmit} className="space-y-5"
                    >
-                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                        <div>
-                         <label className="block text-sm font-bold text-gray-400 mb-2">Full Name *</label>
-                         <input required type="text" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors" placeholder="John Doe" />
+                         <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Full Name *</label>
+                         <input required type="text" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} className="w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl px-4 py-3 text-sm text-[#0F172A] focus:outline-none focus:border-[#006272] focus:bg-white transition-all shadow-xs" placeholder="Kwame Mensah" />
                        </div>
                        <div>
-                         <label className="block text-sm font-bold text-gray-400 mb-2">Business Name *</label>
-                         <input required type="text" value={formData.business} onChange={e => setFormData({...formData, business: e.target.value})} className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors" placeholder="XYZ Ghana Ltd" />
-                       </div>
-                     </div>
-
-                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                       <div>
-                         <label className="block text-sm font-bold text-gray-400 mb-2">Phone Number *</label>
-                         <input required type="tel" value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors" placeholder="024 XXX XXXX" />
-                       </div>
-                       <div>
-                         <label className="block text-sm font-bold text-gray-400 mb-2">Email Address</label>
-                         <input type="email" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors" placeholder="john@example.com" />
+                         <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Business Name *</label>
+                         <input required type="text" value={formData.business} onChange={e => setFormData({...formData, business: e.target.value})} className="w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl px-4 py-3 text-sm text-[#0F172A] focus:outline-none focus:border-[#006272] focus:bg-white transition-all shadow-xs" placeholder="Savannah Lodge Ltd" />
                        </div>
                      </div>
 
-                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                        <div>
-                         <label className="block text-sm font-bold text-gray-400 mb-2">Service Needed</label>
-                         <select value={formData.service} onChange={e => setFormData({...formData, service: e.target.value})} className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors appearance-none">
+                         <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Phone / WhatsApp Number *</label>
+                         <input required type="tel" value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} className="w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl px-4 py-3 text-sm text-[#0F172A] focus:outline-none focus:border-[#006272] focus:bg-white transition-all shadow-xs" placeholder="054 XXX XXXX" />
+                       </div>
+                       <div>
+                         <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Email Address</label>
+                         <input type="email" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} className="w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl px-4 py-3 text-sm text-[#0F172A] focus:outline-none focus:border-[#006272] focus:bg-white transition-all shadow-xs" placeholder="kwame@example.com" />
+                       </div>
+                     </div>
+
+                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                       <div>
+                         <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Primary Goal / Service</label>
+                         <select value={formData.service} onChange={e => setFormData({...formData, service: e.target.value})} className="w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl px-4 py-3 text-sm text-[#0F172A] focus:outline-none focus:border-[#006272] focus:bg-white transition-all shadow-xs">
                            <option value="">Select a service...</option>
-                           <option>Facebook & Instagram Ads</option>
-                           <option>Google Ads</option>
-                           <option>Website Development</option>
-                           <option>Branding & Design</option>
-                           <option>AI Automation</option>
-                           <option>Full Agency Setup</option>
+                           <option>Meta (Facebook & IG) Ads</option>
+                           <option>Google Search & Maps Ads</option>
+                           <option>Lead Generation Funnel</option>
+                           <option>Website Design & Dev</option>
+                           <option>AI Automation & Chatbots</option>
+                           <option>Brand Identity Design</option>
                          </select>
                        </div>
                        <div>
-                         <label className="block text-sm font-bold text-gray-400 mb-2">Monthly Budget</label>
-                         <select value={formData.budget} onChange={e => setFormData({...formData, budget: e.target.value})} className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors appearance-none">
+                         <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Monthly Marketing Budget</label>
+                         <select value={formData.budget} onChange={e => setFormData({...formData, budget: e.target.value})} className="w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl px-4 py-3 text-sm text-[#0F172A] focus:outline-none focus:border-[#006272] focus:bg-white transition-all shadow-xs">
                            <option value="">Select budget range...</option>
-                           <option>Under GHS 500</option>
-                           <option>GHS 500 - 1,000</option>
+                           <option>Under GHS 1,000</option>
                            <option>GHS 1,000 - 3,000</option>
-                           <option>GHS 3,000+</option>
-                           <option>Flexible</option>
+                           <option>GHS 3,000 - 6,000</option>
+                           <option>GHS 6,000+</option>
+                           <option>Flexible / Enterprise</option>
                          </select>
                        </div>
                      </div>
 
                      <div>
-                       <label className="block text-sm font-bold text-gray-400 mb-2">Message / Details</label>
-                       <textarea rows={4} value={formData.message} onChange={e => setFormData({...formData, message: e.target.value})} className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors resize-none" placeholder="Tell us about your current challenges..."></textarea>
+                       <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Describe Your Current Challenge</label>
+                       <textarea rows={4} value={formData.message} onChange={e => setFormData({...formData, message: e.target.value})} className="w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl px-4 py-3 text-sm text-[#0F172A] focus:outline-none focus:border-[#006272] focus:bg-white transition-all resize-none shadow-xs" placeholder="Tell us about your target customers, current ad spend, or conversion bottlenecks..."></textarea>
                      </div>
 
-                     <button disabled={status === 'submitting'} type="submit" className="w-full bg-primary hover:bg-purple-700 text-white font-bold py-4 rounded-xl transition-all shadow-[0_0_20px_rgba(107,33,168,0.3)] disabled:opacity-70 flex justify-center mt-4">
-                       {status === 'submitting' ? 'Sending...' : 'Send Message & Get Free Consultation'}
+                     <button 
+                       disabled={status === 'submitting'} 
+                       type="submit" 
+                       className="w-full bg-[#006272] hover:bg-[#004D59] text-white font-bold py-4 rounded-xl transition-all shadow-sm hover:shadow-md disabled:opacity-70 flex justify-center text-sm mt-2"
+                     >
+                       {status === 'submitting' ? 'Submitting Inquiry...' : 'Submit Inquiry & Request Strategy Call'}
                      </button>
-                     <p className="text-center text-sm text-gray-500 mt-4">
-                       Or <a href="https://wa.me/233541853579" className="text-green-500 hover:underline">WhatsApp us directly</a> for a faster response.
-                     </p>
                    </motion.form>
                  )}
                </AnimatePresence>
@@ -189,13 +210,15 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* Map Embed Placeholder */}
-      <section className="mt-16 w-full h-[400px] bg-[#111] relative isolate">
-         <div className="absolute inset-0 flex items-center justify-center flex-col z-10 text-center pointer-events-none p-4">
-            <MapPin size={48} className="text-accent mb-4 opacity-50" />
-            <p className="text-2xl font-heading font-bold text-white/50 tracking-widest uppercase">Google Maps Embed: Tamale, Ghana</p>
+      {/* Map Embed Section */}
+      <section className="mt-16 w-full h-[280px] bg-[#F8FAFC] border-y border-[#E2E8F0] relative flex items-center justify-center text-center p-6">
+         <div className="flex flex-col items-center">
+            <div className="w-12 h-12 bg-[#006272]/10 rounded-2xl flex items-center justify-center text-[#006272] mb-3">
+              <MapPin size={24} />
+            </div>
+            <h4 className="text-base font-extrabold text-[#0F172A] font-heading">Tamale & Accra Operations</h4>
+            <p className="text-xs text-slate-500 font-medium mt-1">Providing on-ground support and pan-African digital growth campaigns</p>
          </div>
-         {/* In production: <iframe src="https://www.google.com/maps/embed?..." width="100%" height="100%" style={{border:0}} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="opacity-40 grayscale group-hover:grayscale-0 transition-all cursor-pointer"></iframe> */}
       </section>
     </div>
   );

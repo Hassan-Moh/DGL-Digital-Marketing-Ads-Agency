@@ -60,60 +60,77 @@ const caseStudies = [
 export default function Results() {
   return (
     <div className="flex flex-col w-full pb-24">
-      <section className="bg-gradient-to-b from-secondary-bg to-dark pt-32 pb-20 px-4 text-center">
-        <h1 className="text-4xl md:text-6xl font-bold font-heading mb-4 text-white">Real Results for Real Businesses</h1>
-        <p className="text-xl text-accent font-medium max-w-2xl mx-auto">These are not promises. These are proven outcomes.</p>
+      {/* Header */}
+      <section className="bg-white border-b border-[#E2E8F0] pt-24 pb-16 px-4 text-center">
+        <div className="max-w-4xl mx-auto">
+          <div className="inline-block bg-[#006272]/10 text-[#006272] font-bold px-4 py-1.5 rounded-full text-xs uppercase tracking-wider mb-4 border border-[#006272]/20">
+            Case Studies
+          </div>
+          <h1 className="text-4xl md:text-6xl font-extrabold font-heading text-[#0F172A] mb-4 tracking-tight">
+            Verified Outcomes for <span className="text-[#006272]">Growing Brands</span>
+          </h1>
+          <p className="text-lg md:text-xl text-slate-600 font-medium max-w-2xl mx-auto">
+            These are not theoretical case models. These are audited revenue and customer acquisition metrics.
+          </p>
+        </div>
       </section>
 
-      <section className="max-w-6xl mx-auto px-4 mt-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+      {/* Case Studies Grid */}
+      <section className="max-w-6xl mx-auto px-4 mt-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {caseStudies.map((study, idx) => {
             const Icon = study.icon;
             return (
               <motion.div 
                 key={idx}
-                initial={{ opacity: 0, scale: 0.95 }}
+                initial={{ opacity: 0, scale: 0.98 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="bg-[#111] border border-white/10 rounded-3xl overflow-hidden flex flex-col hover:border-primary/50 transition-colors"
+                transition={{ duration: 0.4, delay: idx * 0.08 }}
+                className="bg-white border border-[#E2E8F0] rounded-3xl overflow-hidden flex flex-col shadow-sm hover:border-[#006272] transition-colors"
               >
                 <div className="p-8 pb-0 flex justify-between items-start">
                    <div>
-                     <span className="text-xs font-bold text-gray-400 uppercase tracking-widest bg-white/5 px-3 py-1 rounded-full border border-white/5">{study.industry}</span>
-                     <h2 className="text-2xl font-bold font-heading mt-4 text-white">{study.client}</h2>
+                     <span className="text-xs font-bold text-[#006272] uppercase tracking-wider bg-[#006272]/10 px-3 py-1 rounded-full border border-[#006272]/20">{study.industry}</span>
+                     <h2 className="text-2xl font-extrabold font-heading mt-4 text-[#0F172A]">{study.client}</h2>
                    </div>
-                   <div className="bg-primary/20 p-4 rounded-2xl text-primary">
-                     <Icon size={32} />
+                   <div className="bg-[#006272]/10 p-3.5 rounded-2xl text-[#006272]">
+                     <Icon size={28} />
                    </div>
                 </div>
                 
                 <div className="p-8 space-y-6 flex-1">
                   <div>
-                    <h3 className="text-sm font-bold text-accent mb-2 uppercase tracking-wide">The Challenge</h3>
-                    <p className="text-gray-400 leading-relaxed">{study.challenge}</p>
+                    <h3 className="text-xs font-bold text-[#006272] mb-1.5 uppercase tracking-wider">The Challenge</h3>
+                    <p className="text-slate-600 text-sm leading-relaxed">{study.challenge}</p>
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-accent mb-2 uppercase tracking-wide">Our Solution</h3>
-                    <p className="text-gray-300 leading-relaxed font-medium">{study.solution}</p>
+                    <h3 className="text-xs font-bold text-[#006272] mb-1.5 uppercase tracking-wider">Our Solution</h3>
+                    <p className="text-slate-800 text-sm leading-relaxed font-medium">{study.solution}</p>
                   </div>
-                  <div className="pt-6 border-t border-white/10">
-                    <h3 className="text-sm font-bold text-accent mb-4 uppercase tracking-wide">The Results</h3>
-                    <ul className="space-y-3">
+                  <div className="pt-6 border-t border-[#E2E8F0]">
+                    <h3 className="text-xs font-bold text-[#006272] mb-3 uppercase tracking-wider">The Results</h3>
+                    <ul className="space-y-2.5">
                       {study.results.map((res, i) => (
-                        <li key={i} className="flex items-start gap-3">
-                          <TrendingUp size={20} className="text-green-500 shrink-0 mt-0.5" />
-                          <span className="text-white font-medium">{res}</span>
+                        <li key={i} className="flex items-start gap-2.5">
+                          <TrendingUp size={18} className="text-[#006272] shrink-0 mt-0.5" />
+                          <span className="text-[#0F172A] font-semibold text-sm">{res}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
                 </div>
 
-                <div className="bg-gradient-to-r from-primary to-purple-900 p-6 flex items-center justify-between">
-                  <div className="text-2xl font-black text-accent">{study.highlight}</div>
-                  <Link to="/contact" className="bg-white text-black px-5 py-2.5 rounded-full font-bold text-sm hover:bg-gray-200 transition-colors flex items-center gap-1">
-                    Get Similar Results <ArrowUpRight size={16}/>
+                <div className="bg-[#006272] p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-white">
+                  <div>
+                    <span className="text-xs text-teal-100 uppercase tracking-wider font-semibold block">Key Outcome</span>
+                    <span className="text-xl font-extrabold font-heading text-white">{study.highlight}</span>
+                  </div>
+                  <Link 
+                    to="/contact" 
+                    className="bg-white text-[#006272] hover:bg-teal-50 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all shadow-xs flex items-center gap-1.5 shrink-0"
+                  >
+                    Get Similar Results <ArrowUpRight size={15}/>
                   </Link>
                 </div>
               </motion.div>

@@ -79,37 +79,47 @@ const servicesDetailed = [
 export default function Services() {
   return (
     <div className="flex flex-col w-full pb-20">
-      <section className="bg-primary pt-32 pb-20 px-4 text-center">
-        <h1 className="text-4xl md:text-6xl font-bold font-heading mb-4">Services Designed to Grow Your Business</h1>
-        <p className="text-xl text-accent font-medium">Every service at DGL is built around one goal — your growth</p>
+      <section className="bg-white border-b border-[#E2E8F0] pt-24 pb-16 px-4 text-center">
+        <div className="inline-block bg-[#006272]/10 text-[#006272] font-bold px-4 py-1.5 rounded-full text-xs uppercase tracking-wider mb-4 border border-[#006272]/20">
+          Core Capabilities
+        </div>
+        <h1 className="text-4xl md:text-6xl font-extrabold font-heading text-[#0F172A] mb-4">
+          Services Designed to <span className="text-[#006272]">Scale Your Business</span>
+        </h1>
+        <p className="text-lg md:text-xl text-slate-600 font-medium max-w-2xl mx-auto">
+          Every solution at DGL is engineered with surgical focus on customer acquisition, conversion, and measurable ROI.
+        </p>
       </section>
 
-      <section className="max-w-5xl mx-auto px-4 mt-16 space-y-24">
-        {servicesDetailed.map((service, idx) => (
+      <section className="max-w-5xl mx-auto px-4 mt-12 space-y-16">
+        {servicesDetailed.map((service) => (
           <motion.div 
             key={service.id}
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            className="bg-[#111] rounded-3xl p-8 md:p-12 border border-white/5 shadow-2xl relative overflow-hidden group"
+            viewport={{ once: true, margin: "-80px" }}
+            className="bg-white rounded-3xl p-8 md:p-12 border border-[#E2E8F0] shadow-sm relative overflow-hidden group hover:border-[#006272] transition-colors"
           >
-            <div className="absolute top-0 right-0 w-32 h-32 bg-accent/10 rounded-full blur-3xl -mr-16 -mt-16 group-hover:bg-primary/20 transition-colors"></div>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 border-b border-[#E2E8F0] pb-6">
+              <h2 className="text-2xl md:text-3xl font-heading font-extrabold text-[#0F172A]">{service.title}</h2>
+              <span className="self-start sm:self-auto bg-[#006272]/10 text-[#006272] text-xs font-bold px-3 py-1.5 rounded-lg uppercase tracking-wider border border-[#006272]/20">
+                Verified System
+              </span>
+            </div>
             
-            <h2 className="text-3xl font-heading font-bold text-accent mb-6">{service.title}</h2>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
               <div className="space-y-8">
                 <div>
-                  <h3 className="text-lg font-bold text-white mb-2 uppercase tracking-wide border-b border-white/10 pb-2">What It Is</h3>
-                  <p className="text-gray-300 leading-relaxed text-lg">{service.what}</p>
+                  <h3 className="text-xs font-bold text-[#006272] uppercase tracking-wider mb-2">What It Is</h3>
+                  <p className="text-slate-700 leading-relaxed text-base">{service.what}</p>
                 </div>
                 
                 <div>
-                  <h3 className="text-lg font-bold text-white mb-3 uppercase tracking-wide border-b border-white/10 pb-2">Who It's For</h3>
-                  <ul className="grid grid-cols-2 gap-2">
+                  <h3 className="text-xs font-bold text-[#006272] uppercase tracking-wider mb-3">Who It's For</h3>
+                  <ul className="grid grid-cols-2 gap-2.5">
                     {service.who.map((item, i) => (
-                      <li key={i} className="text-gray-400 flex items-center gap-2 text-sm">
-                        <CheckCircle size={14} className="text-primary" /> {item}
+                      <li key={i} className="text-slate-600 flex items-center gap-2 text-sm font-medium">
+                        <CheckCircle size={15} className="text-[#006272] shrink-0" /> {item}
                       </li>
                     ))}
                   </ul>
@@ -118,33 +128,36 @@ export default function Services() {
 
               <div className="space-y-8">
                 <div>
-                  <h3 className="text-lg font-bold text-white mb-3 uppercase tracking-wide border-b border-white/10 pb-2">What You Get</h3>
+                  <h3 className="text-xs font-bold text-[#006272] uppercase tracking-wider mb-3">What You Get</h3>
                   <ul className="space-y-2">
                     {service.deliverables.map((item, i) => (
-                      <li key={i} className="text-gray-300 flex items-center gap-2">
-                         <span className="w-1.5 h-1.5 bg-accent rounded-full shrink-0"></span> {item}
+                      <li key={i} className="text-slate-700 flex items-center gap-2 text-sm">
+                         <span className="w-1.5 h-1.5 bg-[#006272] rounded-full shrink-0"></span> {item}
                       </li>
                     ))}
                   </ul>
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-bold text-white mb-3 uppercase tracking-wide border-b border-white/10 pb-2">The Process</h3>
-                  <div className="flex flex-wrap gap-2 text-sm font-medium">
+                  <h3 className="text-xs font-bold text-[#006272] uppercase tracking-wider mb-3">The Process</h3>
+                  <div className="flex flex-wrap gap-2 text-xs font-semibold">
                     {service.process.map((step, i) => (
-                      <span key={i} className="bg-white/5 border border-white/10 px-3 py-1 rounded-md text-gray-300">{step}</span>
+                      <span key={i} className="bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-1.5 rounded-lg text-slate-700">{step}</span>
                     ))}
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="mt-12 bg-primary/20 border border-primary p-6 rounded-xl text-center md:text-left flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="mt-10 bg-[#F8FAFC] border border-[#E2E8F0] p-6 rounded-2xl text-center md:text-left flex flex-col md:flex-row items-center justify-between gap-6">
               <div>
-                <span className="block text-sm text-accent font-bold uppercase tracking-widest mb-1">Expected Results</span>
-                <span className="text-xl font-bold text-white font-heading">{service.roi}</span>
+                <span className="block text-xs text-[#006272] font-bold uppercase tracking-widest mb-1">Expected Results</span>
+                <span className="text-lg font-bold text-[#0F172A] font-heading">{service.roi}</span>
               </div>
-              <a href="https://wa.me/233541853579" className="bg-accent text-black px-8 py-3 rounded-full font-bold hover:bg-amber-400 transition-colors shrink-0">
+              <a 
+                href="https://wa.me/233541853579" 
+                className="bg-[#006272] hover:bg-[#004D59] text-white px-8 py-3.5 rounded-xl font-bold transition-all shadow-sm hover:shadow-md shrink-0 text-sm"
+              >
                 Start This Service
               </a>
             </div>

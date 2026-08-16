@@ -75,54 +75,71 @@ export default function Pricing() {
 
   return (
     <div className="flex flex-col w-full pb-24">
-      <section className="pt-32 pb-16 px-4 text-center">
-        <h1 className="text-4xl md:text-6xl font-bold font-heading mb-6 tracking-tight">Simple, Transparent Pricing<br/>Built for Growth</h1>
-        <p className="text-xl text-gray-400 font-medium">No hidden fees. No surprises. Just results.</p>
-        
-        <div className="mt-10 flex justify-center items-center gap-4">
-          <span className={`font-bold ${billing === 'monthly' ? 'text-white' : 'text-gray-500'}`}>Monthly</span>
-          <button 
-            onClick={() => setBilling(b => b === 'monthly' ? 'quarterly' : 'monthly')}
-            className="w-16 h-8 bg-primary rounded-full relative flex items-center p-1 cursor-pointer"
-          >
-            <motion.div 
-              className="w-6 h-6 bg-white rounded-full"
-              animate={{ x: billing === 'monthly' ? 0 : 32 }}
-            />
-          </button>
-          <span className={`font-bold flex items-center gap-2 ${billing === 'quarterly' ? 'text-white' : 'text-gray-500'}`}>
-            Quarterly <span className="bg-accent text-black text-xs px-2 py-0.5 rounded-full font-bold">15% OFF</span>
-          </span>
+      {/* Header */}
+      <section className="bg-white border-b border-[#E2E8F0] pt-24 pb-16 px-4 text-center">
+        <div className="max-w-4xl mx-auto">
+          <div className="inline-block bg-[#006272]/10 text-[#006272] font-bold px-4 py-1.5 rounded-full text-xs uppercase tracking-wider mb-4 border border-[#006272]/20">
+            Investment Plans
+          </div>
+          <h1 className="text-4xl md:text-6xl font-extrabold font-heading text-[#0F172A] mb-4 tracking-tight">
+            Transparent Pricing <br className="hidden sm:block"/> Built for Measurable ROI
+          </h1>
+          <p className="text-lg md:text-xl text-slate-600 font-medium max-w-xl mx-auto">
+            Zero hidden fees. Zero ambiguous retainers. Direct growth engineering.
+          </p>
+          
+          <div className="mt-8 inline-flex items-center gap-3 bg-[#F8FAFC] border border-[#E2E8F0] p-1.5 rounded-2xl">
+            <button
+              onClick={() => setBilling('monthly')}
+              className={`px-5 py-2 rounded-xl text-xs font-bold transition-all ${billing === 'monthly' ? 'bg-[#006272] text-white shadow-xs' : 'text-slate-600 hover:text-[#0F172A]'}`}
+            >
+              Monthly Billing
+            </button>
+            <button
+              onClick={() => setBilling('quarterly')}
+              className={`px-5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${billing === 'quarterly' ? 'bg-[#006272] text-white shadow-xs' : 'text-slate-600 hover:text-[#0F172A]'}`}
+            >
+              Quarterly <span className={`text-[10px] uppercase px-1.5 py-0.5 rounded-md ${billing === 'quarterly' ? 'bg-white/20 text-white' : 'bg-[#006272]/10 text-[#006272]'}`}>15% Off</span>
+            </button>
+          </div>
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 mt-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+      {/* Pricing Cards */}
+      <section className="max-w-7xl mx-auto px-4 mt-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
           {packages.map((pkg, i) => {
             const isCustom = pkg.price === 'Custom';
             const numericPrice = isCustom ? 0 : Number(pkg.price.replace(',',''));
             const displayPrice = isCustom ? 'Custom' : billing === 'quarterly' ? Math.floor(numericPrice * 0.85).toLocaleString() : pkg.price;
 
             return (
-               <div key={i} className={`relative flex flex-col bg-[#111] rounded-3xl p-8 border ${pkg.popular ? 'border-accent shadow-[0_0_30px_rgba(245,158,11,0.15)] transform md:-translate-y-4' : 'border-white/10'}`}>
+               <div 
+                 key={i} 
+                 className={`relative flex flex-col bg-white rounded-3xl p-8 border transition-all duration-300 ${
+                   pkg.popular 
+                     ? 'border-2 border-[#006272] shadow-lg md:-translate-y-2' 
+                     : 'border-[#E2E8F0] shadow-sm hover:border-[#006272]'
+                 }`}
+               >
                  {pkg.popular && (
-                   <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-accent text-black px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1">
-                     <Star size={12} fill="black" /> Most Popular
+                   <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#006272] text-white px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider flex items-center gap-1 shadow-sm">
+                     <Star size={12} fill="white" /> Most Popular
                    </div>
                  )}
-                 <h3 className="text-xl font-bold font-heading text-white mb-2">{pkg.name}</h3>
-                 <p className="text-sm text-gray-400 mb-6 pb-6 border-b border-white/10">{pkg.target}</p>
+                 <h3 className="text-xl font-bold font-heading text-[#0F172A] mb-1">{pkg.name}</h3>
+                 <p className="text-xs text-slate-500 font-medium mb-6 pb-6 border-b border-[#E2E8F0] min-h-[44px]">{pkg.target}</p>
                  
-                 <div className="mb-8">
-                   <span className="text-4xl font-black">{isCustom ? '' : 'GHS '}</span>
-                   <span className="text-5xl font-black">{displayPrice}</span>
-                   {!isCustom && <span className="text-gray-400">/mo</span>}
+                 <div className="mb-6">
+                   <span className="text-2xl font-bold text-[#0F172A]">{isCustom ? '' : 'GHS '}</span>
+                   <span className="text-4xl font-extrabold font-heading text-[#0F172A]">{displayPrice}</span>
+                   {!isCustom && <span className="text-slate-500 text-xs font-semibold">/month</span>}
                  </div>
 
-                 <ul className="space-y-4 flex-1 mb-8">
+                 <ul className="space-y-3.5 flex-1 mb-8">
                    {pkg.features.map((feat, idx) => (
-                     <li key={idx} className="flex items-start gap-3 text-sm text-gray-300">
-                       <Check size={18} className="text-primary shrink-0" />
+                     <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
+                       <Check size={16} className="text-[#006272] shrink-0 mt-0.5" />
                        <span>{feat}</span>
                      </li>
                    ))}
@@ -130,9 +147,13 @@ export default function Pricing() {
 
                  <Link 
                    to="/contact" 
-                   className={`w-full py-4 rounded-xl font-bold text-center transition-colors ${pkg.popular ? 'bg-accent text-black hover:bg-amber-400' : 'bg-white/10 text-white hover:bg-white/20'}`}
+                   className={`w-full py-3.5 rounded-xl font-bold text-center text-sm transition-all shadow-xs ${
+                     pkg.popular 
+                       ? 'bg-[#006272] text-white hover:bg-[#004D59] shadow-sm hover:shadow-md' 
+                       : 'border-2 border-[#006272] text-[#006272] hover:bg-[#006272]/10'
+                   }`}
                  >
-                   {isCustom ? 'Contact Us' : `Choose ${pkg.name}`}
+                   {isCustom ? 'Inquire For Enterprise' : `Choose ${pkg.name}`}
                  </Link>
                </div>
             )
@@ -141,16 +162,19 @@ export default function Pricing() {
       </section>
 
       {/* FAQ */}
-      <section className="max-w-4xl mx-auto px-4 mt-32">
-        <h2 className="text-3xl font-heading font-bold text-center mb-12">Frequently Asked Questions</h2>
-        <div className="space-y-4">
+      <section className="max-w-4xl mx-auto px-4 mt-24">
+        <div className="text-center mb-10">
+          <h2 className="text-3xl font-heading font-extrabold text-[#0F172A]">Frequently Asked Questions</h2>
+          <p className="text-slate-600 text-sm mt-2">Everything you need to know about our billing and agreements</p>
+        </div>
+        <div className="space-y-3.5">
           {faqs.map((faq, i) => (
-             <details key={i} className="group bg-[#111] border border-white/10 rounded-xl overflow-hidden">
-               <summary className="flex items-center justify-between p-6 cursor-pointer font-bold text-lg select-none">
+             <details key={i} className="group bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden shadow-xs">
+               <summary className="flex items-center justify-between p-6 cursor-pointer font-bold text-base text-[#0F172A] select-none">
                  <span>{faq.q}</span>
-                 <HelpCircle size={20} className="text-accent group-open:text-primary" />
+                 <HelpCircle size={18} className="text-slate-400 group-open:text-[#006272] transition-colors" />
                </summary>
-               <div className="p-6 pt-0 text-gray-400 leading-relaxed border-t border-white/5">
+               <div className="p-6 pt-0 text-slate-600 text-sm leading-relaxed border-t border-[#E2E8F0]">
                  {faq.a}
                </div>
              </details>
